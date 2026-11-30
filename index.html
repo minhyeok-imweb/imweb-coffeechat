@@ -40,32 +40,30 @@
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 
   <style>
-    /* 아임웹 브랜드 가이드(design.imweb.me) 기준 컬러 */
+    /* team.imweb.me/career 와 같은 톤: Pretendard, #232323 본문, #00B9FF 포인트, 8px 라운드, 720px 본문 폭 */
     :root {
-      --im-black: #000000;
+      --im-black: #15181E;
       --im-white: #FFFFFF;
-      --accent: #00D8FF;
-      --accent-gradient: linear-gradient(115deg, #00B9FF 0%, #00D8FF 50%, #1DF07A 100%);
       --im-blue: #00B9FF;
-      --im-purple: #A500E6;
 
       --bg: #FFFFFF;
-      --bg-card: #F5F6F8;
+      --bg-soft: #F7F8F9;
       --bg-input: #FFFFFF;
 
-      --border: #DCDDDF;
-      --border-strong: #ADB2BB;
+      --border: #E5E7EB;
+      --border-strong: #C9CDD3;
 
-      --text: #1A1C20;
-      --text-secondary: #4B515B;
-      --text-muted: #717680;
-      --text-dim: #ADB2BB;
+      --text: #232323;
+      --text-secondary: rgba(35, 35, 35, 0.72);
+      --text-muted: rgba(35, 35, 35, 0.5);
+      --text-dim: rgba(35, 35, 35, 0.32);
+
+      --notice-bg: #FFF1D6;
+      --notice-text: #562D00;
 
       --danger: #E5342A;
 
-      --radius-lg: 24px;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --radius: 8px;
 
       --font-kr: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
     }
@@ -82,237 +80,235 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      letter-spacing: -0.01em;
     }
 
     .container {
       max-width: 760px;
       margin: 0 auto;
-      padding: 20px 20px 80px;
+      padding: 72px 20px 96px;
     }
 
-    /* Top bar */
+    /* Top bar: 채용 페이지 헤더와 같은 높이와 배치 */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 4px 8px;
-      font-size: 14px;
+      height: 56px;
+      padding: 0 24px;
+      background: var(--im-white);
     }
 
-    .topbar .topbar-logo {
-      display: block;
-      padding: 0;
-      background: none;
-      border-radius: 0;
-      margin-left: -10px;
-    }
-
-    .topbar .topbar-logo:hover { background: none; }
+    .topbar-logo { display: block; margin-left: -10px; }
 
     .topbar-logo img {
       display: block;
-      height: 44px;
+      height: 38px;
       width: auto;
     }
 
-    .topbar a {
-      color: var(--text);
-      font-weight: 600;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 100px;
-      background: var(--bg-card);
-      transition: background 0.2s ease;
+    .topbar-nav {
+      display: flex;
+      align-items: center;
     }
 
-    .topbar a:hover { background: var(--border); }
+    .topbar-nav a {
+      color: #212121;
+      font-size: 15px;
+      font-weight: 400;
+      text-decoration: none;
+      padding: 8px 0 8px 40px;
+      transition: color 0.2s ease;
+    }
 
-    /* Hero: 흰 바탕 + GO BIGGER 캠페인 톤의 블러 그라데이션 */
+    .topbar-nav a:hover { color: var(--im-blue); }
+
+    /* Hero: 채용 페이지 상단 배너와 같은 전체 폭 그라데이션 띠 */
     .hero {
       position: relative;
       overflow: hidden;
-      background: var(--im-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 48px 44px 250px;
-      margin-bottom: 12px;
-      animation: fadeUp 0.6s ease-out;
-    }
-
-    .hero-glow {
-      position: absolute;
-      left: -22%;
-      top: 58%;
-      width: 150%;
-      aspect-ratio: 1 / 0.92;
-      border-radius: 50%;
+      text-align: center;
+      padding: 30px 20px 34px;
       background:
-        radial-gradient(circle at 60% 34%, #00FF5A 0%, rgba(0,255,90,0) 20%),
-        radial-gradient(circle at 12% 20%, #1DF07A 0%, rgba(29,240,122,0) 26%),
-        radial-gradient(circle at 92% 42%, #00E08C 0%, rgba(0,224,140,0) 24%),
-        linear-gradient(115deg, #00B9FF 0%, #00D8FF 48%, #00C8F0 100%);
-      filter: blur(26px);
-    }
-
-    .hero-inner { position: relative; z-index: 1; }
-
-    .hero-tag {
-      display: inline-block;
-      background: var(--im-black);
-      color: var(--im-white);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 100px;
-      margin-bottom: 22px;
+        radial-gradient(ellipse 34% 120% at 42% 78%, #00FF6A 0%, rgba(0,255,106,0) 70%),
+        radial-gradient(ellipse 26% 90% at 6% 30%, rgba(29,240,122,0.75) 0%, rgba(29,240,122,0) 70%),
+        radial-gradient(ellipse 30% 100% at 96% 90%, rgba(0,224,140,0.6) 0%, rgba(0,224,140,0) 70%),
+        linear-gradient(100deg, #00C3FF 0%, #00D8FF 50%, #00CBF5 100%);
+      animation: fadeIn 0.6s ease-out;
     }
 
     .hero h1 {
-      font-size: clamp(54px, 13vw, 100px);
+      font-size: clamp(40px, 9vw, 64px);
+      font-weight: 800;
+      letter-spacing: 0.005em;
+      line-height: 1.05;
+      color: var(--im-black);
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 0;
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--im-black);
+    }
+
+    .hero-sub span + span::before {
+      content: '';
+      display: inline-block;
+      width: 1.5px;
+      height: 12px;
+      margin: 0 12px;
+      background: var(--im-black);
+    }
+
+    /* Intro: 공고 상세의 제목 영역과 같은 위계 */
+    .intro {
+      margin-bottom: 48px;
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    .intro h2 {
+      font-size: clamp(28px, 6vw, 40px);
       font-weight: 700;
-      letter-spacing: -0.045em;
-      line-height: 0.95;
+      line-height: 1.3;
+      word-break: keep-all;
       color: var(--text);
-      margin-bottom: 28px;
     }
 
-    .hero h2 {
-      font-size: clamp(19px, 3.6vw, 24px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
+    .intro-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .intro-meta span + span::before {
+      content: '';
+      display: inline-block;
+      width: 1px;
+      height: 14px;
+      margin: 0 12px;
+      background: var(--border-strong);
+    }
+
+    .intro-desc {
+      margin-top: 32px;
+      font-size: 16px;
+      line-height: 1.75;
+      word-break: keep-all;
       color: var(--text);
-      margin-bottom: 10px;
     }
 
-    .hero-desc {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text-secondary);
-      max-width: 520px;
-    }
-
-    /* Info cards */
+    /* Info: 카드 대신 구분선 목록 */
     .info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 0 40px;
+      margin-bottom: 32px;
       animation: fadeUp 0.6s ease-out 0.1s both;
     }
 
-    .info-card {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-
     .info-card-label {
-      font-size: 13px;
+      font-size: 20px;
       font-weight: 700;
-      color: var(--im-black);
-      margin-bottom: 14px;
+      line-height: 35px;
+      color: var(--im-blue);
+      margin-bottom: 8px;
     }
 
     .info-card-content {
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1.6;
+      border-bottom: 1px solid var(--border);
     }
 
     .info-row {
       display: flex;
       gap: 12px;
-      padding: 9px 0;
+      padding: 14px 0;
       border-top: 1px solid var(--border);
     }
 
     .info-row dt {
-      flex: 0 0 64px;
+      flex: 0 0 72px;
       font-weight: 700;
       color: var(--text);
     }
 
     .info-row dd { color: var(--text-secondary); }
 
-    /* Notice */
+    /* Notice: 채용 페이지의 안내 배너와 같은 톤 */
     .notice-box {
-      background: var(--im-black);
-      color: rgba(255,255,255,0.82);
+      background: var(--notice-bg);
+      color: var(--notice-text);
       border-radius: var(--radius);
       padding: 20px 24px;
-      margin-bottom: 48px;
-      font-size: 14px;
+      margin-bottom: 64px;
+      font-size: 15px;
       line-height: 1.7;
+      word-break: keep-all;
       animation: fadeUp 0.6s ease-out 0.2s both;
     }
 
-    .notice-box strong {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .notice-box strong { font-weight: 700; }
 
     /* Form sections */
     .form-section {
-      margin-bottom: 12px;
       animation: fadeUp 0.6s ease-out 0.25s both;
     }
 
     .section-card {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      padding: 32px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
     }
 
     .section-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
+      line-height: 1.4;
       margin-bottom: 4px;
-      letter-spacing: -0.03em;
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 10px;
-      color: var(--im-black);
+      color: var(--text);
     }
 
     .section-title .icon {
-      min-width: 34px;
-      height: 24px;
-      padding: 0 8px;
-      border-radius: 100px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0;
-      background: var(--im-black);
-      color: var(--accent);
+      color: var(--im-blue);
       flex-shrink: 0;
     }
 
     .section-subtitle {
-      font-size: 13.5px;
+      font-size: 15px;
       color: var(--text-muted);
       margin-bottom: 24px;
-      margin-left: 44px;
     }
 
-    .required { color: var(--im-purple); margin-left: 2px; }
+    .required { color: var(--im-blue); margin-left: 2px; }
 
     /* Form fields */
-    .field { margin-bottom: 22px; }
+    .field { margin-bottom: 24px; }
     .field:last-child { margin-bottom: 0; }
 
     .field-label {
       display: block;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 700;
       color: var(--text);
       margin-bottom: 8px;
     }
 
     .field-hint {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
       margin-bottom: 8px;
     }
@@ -325,20 +321,19 @@
       padding: 14px 16px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       color: var(--text);
       font-family: var(--font-kr);
-      font-size: 15px;
+      font-size: 16px;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      letter-spacing: -0.01em;
     }
 
     input:hover, textarea:hover { border-color: var(--border-strong); }
 
     input:focus, textarea:focus {
-      border-color: var(--im-black);
-      box-shadow: 0 0 0 3px rgba(0,185,255,0.35);
+      border-color: var(--im-blue);
+      box-shadow: 0 0 0 3px rgba(0,185,255,0.2);
     }
 
     input::placeholder, textarea::placeholder { color: var(--text-dim); }
@@ -372,32 +367,33 @@
       padding: 14px 16px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       cursor: pointer;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--text-secondary);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .radio-option label:hover { border-color: var(--border-strong); }
 
     .radio-option input:checked + label {
-      border-color: var(--im-black);
-      box-shadow: inset 0 0 0 1px var(--im-black);
-      color: var(--im-black);
-      font-weight: 600;
+      border-color: var(--im-blue);
+      box-shadow: inset 0 0 0 1px var(--im-blue);
+      background: rgba(0,185,255,0.06);
+      color: var(--text);
+      font-weight: 700;
     }
 
     .radio-option input:focus-visible + label {
-      box-shadow: 0 0 0 3px rgba(0,185,255,0.35);
+      box-shadow: 0 0 0 3px rgba(0,185,255,0.3);
     }
 
     .radio-dot {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      border: 2px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       flex-shrink: 0;
       transition: all 0.2s ease;
       position: relative;
@@ -405,8 +401,8 @@
     }
 
     .radio-option input:checked + label .radio-dot {
-      border-color: var(--im-black);
-      background: var(--im-black);
+      border-color: var(--im-blue);
+      background: var(--im-blue);
     }
 
     .radio-option input:checked + label .radio-dot::after {
@@ -418,15 +414,13 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--im-white);
     }
 
     /* Privacy section */
     .privacy-section {
-      background: var(--bg-card);
-      border-radius: var(--radius);
+      border-top: 1px solid var(--border);
       overflow: hidden;
-      margin-bottom: 12px;
       animation: fadeUp 0.6s ease-out 0.2s both;
     }
 
@@ -434,19 +428,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 32px;
+      padding: 28px 0;
       cursor: pointer;
       user-select: none;
     }
 
     .privacy-toggle-label {
-      font-size: 16px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 6px;
-      color: var(--im-black);
+      color: var(--text);
     }
 
     .privacy-arrow {
@@ -463,15 +456,16 @@
       transition: max-height 0.4s ease;
     }
 
-    .privacy-content.open { max-height: 700px; }
+    .privacy-content.open { max-height: 760px; }
 
     .privacy-text {
-      margin: 0 32px 20px;
-      padding-top: 20px;
-      font-size: 13px;
+      margin: 0 0 20px;
+      padding: 20px 24px;
+      font-size: 14px;
       line-height: 1.85;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--bg-soft);
+      border-radius: var(--radius);
     }
 
     .privacy-text strong {
@@ -479,7 +473,7 @@
       font-weight: 700;
     }
 
-    .privacy-agree { padding: 0 32px 28px; }
+    .privacy-agree { padding: 0 0 36px; }
 
     .privacy-agree .radio-group {
       flex-direction: row;
@@ -488,31 +482,29 @@
 
     .privacy-agree .radio-option { flex: 1; }
 
-    /* Submit */
+    /* Submit: 공고 상세의 지원하기 버튼과 같은 모양 */
     .submit-area {
-      margin-top: 28px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
       animation: fadeUp 0.6s ease-out 0.3s both;
     }
 
     .submit-btn {
       width: 100%;
-      padding: 20px;
+      height: 60px;
+      padding: 8px 12px;
       border: none;
-      border-radius: 100px;
+      border-radius: var(--radius);
       background: var(--im-black);
       color: var(--im-white);
       font-family: var(--font-kr);
-      font-size: 16.5px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.02em;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .submit-btn:hover:not(:disabled) {
-      background: var(--accent-gradient);
-      color: var(--im-black);
-    }
+    .submit-btn:hover:not(:disabled) { background: #2B303A; }
 
     .submit-btn:active:not(:disabled) { transform: scale(0.99); }
 
@@ -539,13 +531,13 @@
 
     /* Footer */
     .footer {
-      margin-top: 56px;
+      margin-top: 64px;
       padding-top: 24px;
       border-top: 1px solid var(--border);
     }
 
     .footer p {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
       line-height: 1.8;
     }
@@ -556,6 +548,8 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
+
+    .footer a:hover { color: var(--im-blue); }
 
     /* Success overlay */
     .success-overlay {
@@ -597,29 +591,28 @@
     }
 
     .success-icon {
-      width: 88px;
-      height: 88px;
+      width: 80px;
+      height: 80px;
       margin: 0 auto 28px;
       border-radius: 50%;
       background: var(--im-black);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 42px;
+      font-size: 38px;
     }
 
     .success-content h2 {
-      font-size: clamp(30px, 7vw, 44px);
-      font-weight: 800;
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 700;
       margin-bottom: 16px;
-      letter-spacing: -0.045em;
-      line-height: 1.1;
-      color: var(--im-black);
+      line-height: 1.3;
+      color: var(--text);
     }
 
     .success-content p {
       word-break: keep-all;
-      font-size: 15px;
+      font-size: 16px;
       color: var(--text);
       line-height: 1.75;
       margin-bottom: 32px;
@@ -629,21 +622,22 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 15px 28px;
+      height: 52px;
+      padding: 0 28px;
       background: var(--im-black);
       color: var(--im-white);
       text-decoration: none;
-      border-radius: 100px;
-      font-size: 14.5px;
+      border-radius: var(--radius);
+      font-size: 16px;
       font-weight: 700;
-      transition: transform 0.2s ease;
+      transition: background 0.2s ease;
     }
 
-    .success-link:hover { transform: translateY(-2px); }
+    .success-link:hover { background: #2B303A; }
 
     /* Validation */
     .field-error {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--danger);
       margin-top: 6px;
       display: none;
@@ -659,6 +653,11 @@
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     @keyframes scaleIn {
@@ -677,15 +676,26 @@
 
     /* Responsive */
     @media (max-width: 600px) {
-      .container { padding: 14px 16px 60px; }
-      .hero { padding: 32px 24px 190px; border-radius: 20px; }
-      .hero-glow { left: -45%; width: 200%; top: 66%; filter: blur(20px); }
-      .info-grid { grid-template-columns: 1fr; }
-      .section-card { padding: 24px 20px; }
-      .privacy-toggle { padding: 20px; }
-      .privacy-text { margin: 0 20px 20px; }
-      .privacy-agree { padding: 0 20px 24px; }
+      .container { padding: 44px 20px 64px; }
+      .topbar { padding: 0 16px; }
+      .topbar-logo img { height: 34px; }
+      .topbar-nav a { font-size: 14px; padding-left: 20px; }
+      .topbar-nav a.nav-optional { display: none; }
+      .hero { padding: 24px 16px 26px; }
+      .hero-sub { font-size: 14px; }
+      .hero-sub span + span::before { margin: 0 8px; }
+      .intro { margin-bottom: 40px; }
+      .intro-meta { font-size: 15px; }
+      .intro-meta span + span::before { margin: 0 8px; }
+      .intro-desc { margin-top: 24px; }
+      .info-grid { grid-template-columns: 1fr; gap: 28px 0; }
+      .notice-box { margin-bottom: 48px; }
+      .section-card { padding: 32px 0; }
+      .privacy-toggle { padding: 24px 0; }
+      .privacy-toggle-label { font-size: 18px; }
+      .privacy-text { padding: 16px 18px; }
       .privacy-agree .radio-group { flex-direction: column; }
+      .submit-btn { font-size: 18px; }
     }
 
     /* Honeypot (anti-spam) */
@@ -699,26 +709,30 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top bar -->
-    <div class="topbar">
-      <a class="topbar-logo" href="https://team.imweb.me/" target="_blank" rel="noopener"><img src="assets/imweb-logo.png" alt="imweb" width="140" height="44"></a>
-      <a href="https://team.imweb.me/" target="_blank" rel="noopener">아임웹 팀 알아보기 →</a>
-    </div>
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="topbar-logo" href="https://team.imweb.me/" aria-label="imweb Team"><img src="assets/imweb-logo.png" alt="imweb" width="121" height="38"></a>
+    <nav class="topbar-nav">
+      <a class="nav-optional" href="https://team.imweb.me/">회사소개</a>
+      <a href="https://team.imweb.me/career">채용</a>
+    </nav>
+  </header>
 
-    <!-- Hero -->
-    <div class="hero">
-      <div class="hero-inner">
-        <span class="hero-tag">리크루터와 30분</span>
-        <h1>Coffee<br>Chat</h1>
-        <h2>아임웹 채용팀과 커피챗 어떠세요? ☕️</h2>
-        <p class="hero-desc">
-          아임웹 채용에 관심 가져주셔서 감사합니다 🙌<br>
-          콜챗, 화상, 대면 중 희망하는 방식으로 진행됩니다.
-          아임웹에 대해 궁금한 점, 각 포지션에서 어떤 문제를 풀고 어떤 임팩트를 만들 수 있을지 자세히 말씀드릴 예정이에요.
-        </p>
-      </div>
-<div class="hero-glow" aria-hidden="true"></div>
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Coffee Chat</h1>
+    <p class="hero-sub"><span>리크루터와 30분</span><span>콜챗, 화상, 대면</span><span>선정 후 개별 연락</span></p>
+  </div>
+
+  <div class="container">
+    <!-- Intro -->
+    <div class="intro">
+      <h2>아임웹 채용팀과<br>커피챗 어떠세요? ☕️</h2>
+      <p class="intro-desc">
+        아임웹 채용에 관심 가져주셔서 감사합니다 🙌<br>
+        콜챗, 화상, 대면 중 희망하는 방식으로 진행됩니다.
+        아임웹에 대해 궁금한 점, 각 포지션에서 어떤 문제를 풀고 어떤 임팩트를 만들 수 있을지 자세히 말씀드릴 예정이에요.
+      </p>
     </div>
 
     <!-- Info Grid -->
