@@ -346,6 +346,47 @@
       line-height: 1.6;
     }
 
+    /* 이메일 도메인 추천: @ 입력 후 탭 한 번으로 뒷자리 완성 */
+    .email-suggest {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .email-suggest[hidden] { display: none; }
+
+    .email-suggest button {
+      min-height: 40px;
+      padding: 0 14px;
+      background: var(--im-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-secondary);
+      font-family: var(--font-kr);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .email-suggest button:hover,
+    .email-suggest button:focus-visible {
+      border-color: var(--im-blue);
+      background: rgba(0,185,255,0.06);
+      color: var(--text);
+      outline: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
     /* Radio group */
     .radio-group {
       display: flex;
@@ -868,7 +909,9 @@
 
           <div class="field">
             <label class="field-label" for="email">이메일 <span class="required">*</span></label>
-            <input type="email" id="email" name="email" placeholder="example@gmail.com" autocomplete="email" required>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="emailSuggestHint" required>
+            <div class="email-suggest" id="emailSuggest" role="group" aria-label="이메일 주소 뒷자리 추천" hidden></div>
+            <span class="sr-only" id="emailSuggestHint">@까지 입력하면 자주 쓰는 메일 주소 뒷자리를 선택할 수 있습니다.</span>
             <div class="field-error">올바른 이메일 주소를 입력해주세요.</div>
           </div>
         </div>
@@ -1019,6 +1062,50 @@
       }
       e.target.value = val;
     });
+
+    // Email domain suggestions: 아이디와 @를 입력하면 자주 쓰는 도메인을 추천
+    (function() {
+      const DOMAINS = ['gmail.com', 'naver.com', 'kakao.com', 'daum.net', 'hanmail.net', 'nate.com', 'icloud.com', 'outlook.com'];
+      const input = document.getElementById('email');
+      const box = document.getElementById('emailSuggest');
+
+      function render() {
+        const value = input.value.trim();
+        const at = value.indexOf('@');
+        box.textContent = '';
+        // 아이디가 있고 @가 하나일 때만 추천
+        if (at < 1 || value.indexOf('@', at + 1) !== -1) { box.hidden = true; return; }
+
+        const typed = value.slice(at + 1).toLowerCase();
+        const matches = DOMAINS.filter(d => d.startsWith(typed) && d !== typed);
+        if (!matches.length) { box.hidden = true; return; }
+
+        matches.forEach(domain => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = '@' + domain;
+          btn.setAttribute('aria-label', value.slice(0, at) + '@' + domain + ' 로 입력');
+          // 탭해도 입력창 포커스(모바일 키보드)가 유지되도록
+          btn.addEventListener('pointerdown', e => e.preventDefault());
+          btn.addEventListener('click', () => {
+            input.value = value.slice(0, at + 1) + domain;
+            input.closest('.field').classList.remove('invalid');
+            box.textContent = '';
+            box.hidden = true;
+            input.focus();
+          });
+          box.appendChild(btn);
+        });
+        box.hidden = false;
+      }
+
+      input.addEventListener('input', render);
+      input.addEventListener('focus', render);
+      input.addEventListener('keydown', e => { if (e.key === 'Escape') box.hidden = true; });
+      input.closest('.field').addEventListener('focusout', e => {
+        if (!e.currentTarget.contains(e.relatedTarget)) box.hidden = true;
+      });
+    })();
 
     // Form submit
     let isSubmitting = false;
