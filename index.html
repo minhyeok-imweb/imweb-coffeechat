@@ -1245,13 +1245,18 @@
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 30000);
           try {
-            await fetch(GOOGLE_APPS_SCRIPT_URL, {
+            // 응답을 읽어 실제 저장 여부를 확인 (스크립트가 { result: 'success' | 'error' } 를 돌려줌)
+            const res = await fetch(GOOGLE_APPS_SCRIPT_URL, {
               method: 'POST',
-              mode: 'no-cors',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(formData),
               signal: controller.signal
             });
+            let result = null;
+            try { result = await res.json(); } catch (_) {}
+            if (!res.ok || !result || result.result !== 'success') {
+              throw new Error((result && result.message) || 'unexpected response');
+            }
           } finally {
             clearTimeout(timer);
           }
