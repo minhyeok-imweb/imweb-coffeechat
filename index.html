@@ -9,6 +9,9 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
+  <meta name="description" content="아임웹 채용팀과의 커피챗 신청 페이지입니다. 리크루터와 30분, 콜챗, 화상, 대면 중 원하는 방식으로 진행됩니다.">
+  <link rel="canonical" href="https://coffee-chat.imweb.me/">
+
   <meta property="og:title" content="COFFEE CHAT | 아임웹 채용팀과 커피챗 어떠세요?">
   <meta property="og:description" content="리크루터와 30분, 콜챗, 화상, 대면 중 원하는 방식으로 진행됩니다.">
   <meta property="og:type" content="website">
@@ -39,7 +42,7 @@
   ">
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
 
   <style>
     /* team.imweb.me/career 와 같은 톤: Pretendard, #232323 본문, #00B9FF 포인트, 8px 라운드, 720px 본문 폭 */
@@ -467,6 +470,8 @@
       animation: fadeUp 0.6s ease-out 0.2s both;
     }
 
+    .privacy-toggle:focus-visible { outline: 3px solid var(--im-blue); outline-offset: 2px; border-radius: var(--radius); }
+
     .privacy-toggle {
       display: flex;
       align-items: center;
@@ -598,7 +603,7 @@
     .success-overlay {
       display: none;
       position: fixed;
-      inset: 0;
+      top: 0; right: 0; bottom: 0; left: 0;
       overflow: hidden;
       background: var(--im-white);
       z-index: 100;
@@ -741,6 +746,11 @@
       .submit-btn { font-size: 18px; }
     }
 
+    /* 아주 좁은 화면: 배너 요약이 두 줄로 깨지지 않게 마지막 항목 생략 */
+    @media (max-width: 374px) {
+      .hero-sub span:nth-child(3) { display: none; }
+    }
+
     /* Honeypot (anti-spam) */
     .hp-field {
       position: absolute !important;
@@ -804,6 +814,10 @@
       모든 신청자 분들께 연락 드리지 못하는 점 양해 부탁드립니다 🙏🏻
     </div>
 
+    <noscript>
+      <div class="notice-box">이 신청서는 자바스크립트가 켜져 있어야 제출됩니다. 브라우저 설정에서 자바스크립트를 켜시거나 join@imweb.me 로 문의해주세요.</div>
+    </noscript>
+
     <form id="coffeeChatForm" novalidate autocomplete="on">
       <!-- Honeypot -->
       <div class="hp-field" aria-hidden="true">
@@ -812,7 +826,7 @@
 
       <!-- Privacy -->
       <div class="privacy-section">
-        <div class="privacy-toggle" id="privacyToggle">
+        <div class="privacy-toggle" id="privacyToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="privacyContent">
           <div class="privacy-toggle-label">
             🔒 개인정보 수집 동의 <span class="required">*</span>
           </div>
@@ -896,7 +910,7 @@
 
           <div class="field">
             <label class="field-label" for="name">성함 <span class="required">*</span></label>
-            <input type="text" id="name" name="name" placeholder="홍길동" autocomplete="name" required>
+            <input type="text" id="name" name="name" placeholder="홍길동" autocomplete="name" maxlength="50" required>
             <div class="field-error">성함을 입력해주세요.</div>
           </div>
 
@@ -909,7 +923,7 @@
 
           <div class="field">
             <label class="field-label" for="email">이메일 <span class="required">*</span></label>
-            <input type="email" id="email" name="email" placeholder="example@gmail.com" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="emailSuggestHint" required>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com" autocomplete="email" maxlength="120" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="emailSuggestHint" required>
             <div class="email-suggest" id="emailSuggest" role="group" aria-label="이메일 주소 뒷자리 추천" hidden></div>
             <span class="sr-only" id="emailSuggestHint">@까지 입력하면 자주 쓰는 메일 주소 뒷자리를 선택할 수 있습니다.</span>
             <div class="field-error">올바른 이메일 주소를 입력해주세요.</div>
@@ -928,7 +942,7 @@
 
           <div class="field">
             <label class="field-label" for="company">재직중인 회사 <span class="required">*</span></label>
-            <input type="text" id="company" name="company" placeholder="현재 재직중인 회사명" autocomplete="organization" required>
+            <input type="text" id="company" name="company" placeholder="현재 재직중인 회사명" autocomplete="organization" maxlength="100" required>
             <div class="field-error">재직중인 회사를 입력해주세요.</div>
           </div>
 
@@ -957,7 +971,7 @@
           <div class="field">
             <label class="field-label" for="role">현재 직무 <span class="required">*</span></label>
             <div class="field-hint">예시) Backend Engineer</div>
-            <input type="text" id="role" name="role" placeholder="현재 직무를 입력해주세요" autocomplete="organization-title" required>
+            <input type="text" id="role" name="role" placeholder="현재 직무를 입력해주세요" autocomplete="organization-title" maxlength="100" required>
             <div class="field-error">현재 직무를 입력해주세요.</div>
           </div>
         </div>
@@ -974,13 +988,13 @@
 
           <div class="field">
             <label class="field-label" for="question">아임웹이나 채용에 대해 궁금한 내용이 있다면 남겨주세요.</label>
-            <textarea id="question" name="question" placeholder="궁금한 점을 자유롭게 적어주세요"></textarea>
+            <textarea id="question" name="question" maxlength="2000" placeholder="궁금한 점을 자유롭게 적어주세요"></textarea>
           </div>
 
           <div class="field">
             <label class="field-label" for="links">경력을 참고할 수 있는 링크를 알려주세요.</label>
             <div class="field-hint">깃허브, 링크드인, 노션, 개인 블로그, 이력서/경력기술서 등</div>
-            <textarea id="links" name="links" placeholder="https://"></textarea>
+            <textarea id="links" name="links" maxlength="1000" placeholder="https://"></textarea>
           </div>
         </div>
       </div>
@@ -1004,7 +1018,7 @@
   </div>
 
   <!-- Success overlay -->
-  <div class="success-overlay" id="successOverlay" role="dialog" aria-live="polite">
+  <div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true" aria-label="신청 완료" aria-live="polite">
     <div class="success-content">
       <div class="success-icon">🎉</div>
       <h2>신청이 완료되었습니다!</h2>
@@ -1032,11 +1046,20 @@
     function togglePrivacy() {
       const content = document.getElementById('privacyContent');
       const arrow = document.getElementById('privacyArrow');
-      content.classList.toggle('open');
-      arrow.classList.toggle('open');
+      const isOpen = content.classList.toggle('open');
+      arrow.classList.toggle('open', isOpen);
+      document.getElementById('privacyToggle').setAttribute('aria-expanded', String(isOpen));
     }
 
     document.getElementById('privacyToggle').addEventListener('click', togglePrivacy);
+    document.getElementById('privacyToggle').addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePrivacy(); }
+    });
+
+    // 입력을 고치면 해당 칸의 오류 표시를 바로 지움
+    document.querySelectorAll('.field input, .field textarea').forEach(el => {
+      el.addEventListener('input', () => el.closest('.field').classList.remove('invalid'));
+    });
 
     // Auto-open privacy on load (한 번만)
     let privacyAutoOpened = false;
@@ -1140,6 +1163,7 @@
       // Chat method check
       const chatMethod = document.querySelector('input[name="chatMethod"]:checked');
       if (!chatMethod) {
+        document.getElementById('method1').closest('.section-card').scrollIntoView({ block: 'center' });
         alert('희망하시는 커피챗 방식을 선택해주세요.');
         return;
       }
@@ -1176,6 +1200,7 @@
       // Experience check
       const experience = document.querySelector('input[name="experience"]:checked');
       if (!experience) {
+        document.getElementById('exp1').closest('.field').scrollIntoView({ block: 'center' });
         alert('경력 연수를 선택해주세요.');
         return;
       }
@@ -1217,16 +1242,25 @@
         } else {
           // text/plain 으로 전송하여 CORS preflight 회피
           // (Apps Script 측에서는 e.postData.contents 로 JSON 파싱)
-          await fetch(GOOGLE_APPS_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(formData)
-          });
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 30000);
+          try {
+            await fetch(GOOGLE_APPS_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(formData),
+              signal: controller.signal
+            });
+          } finally {
+            clearTimeout(timer);
+          }
         }
 
         document.getElementById('successOverlay').classList.add('visible');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.body.style.overflow = 'hidden';
+        const successLink = document.querySelector('.success-link');
+        if (successLink) successLink.focus({ preventScroll: true });
       } catch (err) {
         console.error('전송 실패:', err);
         alert('신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주시거나 join@imweb.me 로 연락 부탁드립니다.');
