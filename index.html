@@ -499,7 +499,7 @@
       transition: max-height 0.4s ease;
     }
 
-    .privacy-content.open { max-height: 760px; }
+    .privacy-content.open { max-height: 3000px; }
 
     .privacy-text {
       margin: 0 0 20px;
@@ -807,7 +807,7 @@
     <form id="coffeeChatForm" novalidate autocomplete="on">
       <!-- Honeypot -->
       <div class="hp-field" aria-hidden="true">
-        <label>이 필드는 비워두세요<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label>
+        <label>이 필드는 비워두세요<input type="text" id="ccTrap" name="cc_trap_field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></label>
       </div>
 
       <!-- Privacy -->
@@ -1121,7 +1121,7 @@
 
       // Honeypot + 너무 빠른 제출 차단 (3초 미만은 봇으로 간주)
       const elapsed = Date.now() - pageLoadTime;
-      if (document.getElementById('website').value || elapsed < 3000) {
+      if (document.getElementById('ccTrap').value || elapsed < 3000) {
         document.getElementById('successOverlay').classList.add('visible');
         return;
       }
